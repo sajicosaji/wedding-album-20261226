@@ -323,7 +323,7 @@ function render(){
    html+='<ul class="grid">';
    list.forEach(function(x){
      var p=x.p;
-     html+='<li class="card"><div class="ph"><button type="button" class="open" data-open="'+x.i+'" aria-label="写真を大きく見る'+(p.caption?"："+esc(p.caption):"")+'"><img src="assets/'+p.file+'" alt="'+esc(p.caption||(s.title+"の写真"))+'" loading="lazy" decoding="async"></button><span class="frame" aria-hidden="true"></span><button type="button" class="heart" data-fav="'+x.i+'" aria-label="'+(favs[x.i]?"お気に入りを外す":"お気に入りにする")+'" aria-pressed="'+!!favs[x.i]+'">'+heartSVG(!!favs[x.i])+'</button></div><div class="meta">'+(p.caption?'<p class="cap">'+esc(p.caption)+"</p>":"")+(p.comment?'<p class="com">'+esc(p.comment)+"</p>":"")+"</div></li>";
+     html+='<li class="card"><div class="ph"><button type="button" class="open" data-open="'+x.i+'" aria-label="写真を大きく見る'+(p.caption?"："+esc(p.caption):"")+'"><img src="'+p.file+'" alt="'+esc(p.caption||(s.title+"の写真"))+'" loading="lazy" decoding="async"></button><span class="frame" aria-hidden="true"></span><button type="button" class="heart" data-fav="'+x.i+'" aria-label="'+(favs[x.i]?"お気に入りを外す":"お気に入りにする")+'" aria-pressed="'+!!favs[x.i]+'">'+heartSVG(!!favs[x.i])+'</button></div><div class="meta">'+(p.caption?'<p class="cap">'+esc(p.caption)+"</p>":"")+(p.comment?'<p class="com">'+esc(p.comment)+"</p>":"")+"</div></li>";
    });
    html+="</ul></section>";
  });
@@ -346,7 +346,7 @@ function closeLB(){lb.classList.remove("open");document.body.style.overflow=""}
 function showLB(){
  var p=PHOTOS[cur];if(!p)return;
  var img=document.getElementById("lbImg");
- img.src="assets/"+p.file;img.alt=p.caption||(sceneOf(p.scene).title+"の写真");
+ img.src=""+p.file;img.alt=p.caption||(sceneOf(p.scene).title+"の写真");
  document.getElementById("lbScene").textContent=sceneOf(p.scene).title;
  document.getElementById("lbPos").textContent=(cur+1)+" / "+PHOTOS.length;
  document.getElementById("lbCap").textContent=p.caption||"";
@@ -357,7 +357,7 @@ function showLB(){
  document.getElementById("lbPrev").hidden=cur<=0;
  document.getElementById("lbNext").hidden=cur>=PHOTOS.length-1;
  /* preload neighbours */
- [cur-1,cur+1].forEach(function(j){if(PHOTOS[j]){var im=new Image();im.src="assets/"+PHOTOS[j].file}});
+ [cur-1,cur+1].forEach(function(j){if(PHOTOS[j]){var im=new Image();im.src=""+PHOTOS[j].file}});
 }
 document.getElementById("lbClose").addEventListener("click",closeLB);
 document.getElementById("lbPrev").addEventListener("click",function(){if(cur>0){cur--;showLB()}});

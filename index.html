@@ -196,23 +196,9 @@ footer .at{margin:.5rem 0 0;font-size:.75rem;letter-spacing:.25em;color:var(--di
     </div>
   </section>
 
-  <div class="reveal">
-    <section class="prologue" aria-label="序文">
-      <p class="en">PROLOGUE</p>
-      <div class="lines">
-        <p>年の瀬の名古屋、冬の光のなかで</p>
-        <p>四百年の庭に、ふたりの門出が結ばれた</p>
-        <p>このしおりは、あの一日の記録</p>
-        <p>写真をめくるたび、祝福の声がよみがえるように</p>
-      </div>
-      <div class="divider" aria-hidden="true"><i></i></div>
-    </section>
-  </div>
-
   <section class="panel corners" aria-label="当日の流れ">
     <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
     <div class="panel-head"><h2>当日の流れ</h2><span aria-hidden="true"></span></div>
-    <p class="flow-lead">庭の緑と水面に映る光のなかで、<br>ふたりの門出を祝う一日</p>
     <div class="flow-div" aria-hidden="true"><span></span><i></i><span></span></div>
     <ol class="schedule">
       <li><span class="dia"></span><span class="t">10:30</span><span class="l">受付</span></li>
@@ -234,7 +220,6 @@ footer .at{margin:.5rem 0 0;font-size:.75rem;letter-spacing:.25em;color:var(--di
         <div class="halo-bg halo" aria-hidden="true"></div>
         <span id="kamonFoot"></span>
       </div>
-      <p class="msg">雪の舞う年の瀬に結ばれた縁が、<br>これからの季節をあたたかく照らしますように</p>
       <p class="gold-shimmer congrats">雄太さん・萌さん、おめでとうございます</p>
       <p class="en">YUTA &amp; MOE — 2026.12.26</p>
       <p class="at">料亭 河文にて</p>
@@ -256,7 +241,6 @@ footer .at{margin:.5rem 0 0;font-size:.75rem;letter-spacing:.25em;color:var(--di
   <div class="lb-bottom">
     <div class="lb-card">
       <p class="cap" id="lbCap"></p>
-      <p class="com" id="lbCom"></p>
       <p class="time" id="lbTime"></p>
     </div>
   </div>
@@ -318,12 +302,12 @@ function render(){
    var list=PHOTOS.map(function(p,i){return{p:p,i:i}}).filter(function(x){return x.p.scene===s.key&&(!favOnly||favs[x.i])});
    if(favOnly&&list.length===0)return;
    html+='<section class="scene" id="scene-'+s.key+'" aria-label="'+esc(s.title)+'">';
-   html+='<div class="reveal"><div class="scene-head"><p class="ghost" aria-hidden="true">'+s.en+'</p><div class="scene-title-row"><span class="scene-num" aria-hidden="true"><span>'+KANJI[si]+'</span></span><div><p class="en">'+s.en+(s.time?'<span class="tm">'+s.time+'〜</span>':"")+'</p><h2>'+esc(s.title)+'</h2><p class="note">'+esc(s.note)+'</p></div><span class="cnt">'+list.length+'枚</span></div><p class="verse">'+esc(s.verse)+'</p></div></div>';
+   html+='<div class="reveal"><div class="scene-head"><div class="scene-title-row"><span class="scene-num" aria-hidden="true"><span>'+KANJI[si]+'</span></span><div><p class="en">'+s.en+(s.time?'<span class="tm">'+s.time+'〜</span>':"")+'</p><h2>'+esc(s.title)+'</h2></div><span class="cnt">'+list.length+'枚</span></div></div></div>';
    if(s.key==="food"&&!favOnly)html+=menuPanel();
    html+='<ul class="grid">';
    list.forEach(function(x){
      var p=x.p;
-     html+='<li class="card"><div class="ph"><button type="button" class="open" data-open="'+x.i+'" aria-label="写真を大きく見る'+(p.caption?"："+esc(p.caption):"")+'"><img src="assets/'+p.file+'" alt="'+esc(p.caption||(s.title+"の写真"))+'" loading="lazy" decoding="async"></button><span class="frame" aria-hidden="true"></span><button type="button" class="heart" data-fav="'+x.i+'" aria-label="'+(favs[x.i]?"お気に入りを外す":"お気に入りにする")+'" aria-pressed="'+!!favs[x.i]+'">'+heartSVG(!!favs[x.i])+'</button></div><div class="meta">'+(p.caption?'<p class="cap">'+esc(p.caption)+"</p>":"")+(p.comment?'<p class="com">'+esc(p.comment)+"</p>":"")+"</div></li>";
+     html+='<li class="card"><div class="ph"><button type="button" class="open" data-open="'+x.i+'" aria-label="写真を大きく見る'+(p.caption?"："+esc(p.caption):"")+'"><img src="assets/'+p.file+'" alt="'+esc(p.caption||(s.title+"の写真"))+'" loading="lazy" decoding="async"></button><span class="frame" aria-hidden="true"></span><button type="button" class="heart" data-fav="'+x.i+'" aria-label="'+(favs[x.i]?"お気に入りを外す":"お気に入りにする")+'" aria-pressed="'+!!favs[x.i]+'">'+heartSVG(!!favs[x.i])+'</button></div><div class="meta">'+(p.caption?'<p class="cap">'+esc(p.caption)+"</p>":"")+"</div></li>";
    });
    html+="</ul></section>";
  });
@@ -351,8 +335,6 @@ function showLB(){
  document.getElementById("lbPos").textContent=(cur+1)+" / "+PHOTOS.length;
  document.getElementById("lbCap").textContent=p.caption||"";
  document.getElementById("lbCap").style.display=p.caption?"":"none";
- document.getElementById("lbCom").textContent=p.comment||"";
- document.getElementById("lbCom").style.display=p.comment?"":"none";
  document.getElementById("lbTime").textContent=fmtTime(p.taken_at);
  document.getElementById("lbPrev").hidden=cur<=0;
  document.getElementById("lbNext").hidden=cur>=PHOTOS.length-1;

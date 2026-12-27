@@ -164,6 +164,9 @@ footer .at{margin:.5rem 0 0;font-size:.75rem;letter-spacing:.25em;color:var(--di
 .lb-card .cap{margin:0;font-size:1rem;font-weight:700;letter-spacing:.06em}
 .lb-card .com{margin:.25rem 0 0;font-size:.9375rem;line-height:1.7;color:#d8cfb8}
 .lb-card .time{margin:.5rem 0 0;font-size:.75rem;letter-spacing:.14em;color:var(--dim)}
+.lb-dl{display:block;margin-top:.75rem;padding:.8rem 1rem;border:1px solid rgba(201,168,106,.6);background:rgba(201,168,106,.14);color:#f0e6cf;text-align:center;text-decoration:none;font-size:.9375rem;font-weight:700;letter-spacing:.14em}
+.lb-dl:active{background:rgba(201,168,106,.3)}
+.zip-link{display:inline-block;margin-top:1.5rem;padding:.8rem 1.25rem;border:1px solid rgba(201,168,106,.6);background:rgba(201,168,106,.14);color:#f0e6cf;text-decoration:none;font-size:.9375rem;font-weight:700;letter-spacing:.12em}
 @media(prefers-reduced-motion:reduce){.gold-shimmer,.slow-spin,.halo{animation:none}.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.card img{transition:none}}
 </style>
 </head>
@@ -223,6 +226,7 @@ footer .at{margin:.5rem 0 0;font-size:.75rem;letter-spacing:.25em;color:var(--di
       <p class="gold-shimmer congrats">雄太さん・萌さん、おめでとうございます</p>
       <p class="en">YUTA &amp; MOE — 2026.12.26</p>
       <p class="at">料亭 河文にて</p>
+      <p><a class="zip-link" href="wedding-album-1226.zip" download>写真117枚をまとめてダウンロード（ZIP）</a></p>
     </div>
   </footer>
 </main>
@@ -243,6 +247,7 @@ footer .at{margin:.5rem 0 0;font-size:.75rem;letter-spacing:.25em;color:var(--di
       <p class="cap" id="lbCap"></p>
       <p class="time" id="lbTime"></p>
     </div>
+    <a id="lbDl" class="lb-dl" href="#" download>この写真を保存する</a>
   </div>
 </div>
 
@@ -331,6 +336,8 @@ function showLB(){
  var p=PHOTOS[cur];if(!p)return;
  var img=document.getElementById("lbImg");
  img.src="assets/"+p.file;img.alt=p.caption||(sceneOf(p.scene).title+"の写真");
+ var dl=document.getElementById("lbDl");
+ dl.href="assets/"+p.file;dl.setAttribute("download",p.file);
  document.getElementById("lbScene").textContent=sceneOf(p.scene).title;
  document.getElementById("lbPos").textContent=(cur+1)+" / "+PHOTOS.length;
  document.getElementById("lbCap").textContent=p.caption||"";
